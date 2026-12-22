@@ -5,6 +5,7 @@ import type { Attachment } from "@/lib/types";
 import { useApp } from "../AppContext";
 import { VoiceRecorder } from "./VoiceRecorder";
 import { CameraCapture } from "./CameraCapture";
+import { Icon } from "../Icon";
 
 function extFor(mime: string) {
   if (mime.includes("mp4") || mime.includes("aac")) return "m4a";
@@ -89,8 +90,8 @@ export function Attachments({
     <section className="mt-4" aria-label="Attachments">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-bold">Attachments</span>
-        <button className="btn !min-h-9 !bg-transparent" disabled={busy || recording} onClick={() => setRecording(true)}>🎙 Voice note</button>
-        <button className="btn !min-h-9 !bg-transparent" disabled={busy} onClick={() => setCamera(true)}>📷 Photo</button>
+        <button className="btn !min-h-9 !bg-transparent" disabled={busy || recording} onClick={() => setRecording(true)}><Icon name="mic" size={16} /> Voice note</button>
+        <button className="btn !min-h-9 !bg-transparent" disabled={busy} onClick={() => setCamera(true)}><Icon name="camera" size={16} /> Photo</button>
         <input
           ref={fileRef}
           type="file"
@@ -103,7 +104,7 @@ export function Attachments({
             e.target.value = "";
           }}
         />
-        <button className="btn !min-h-9 !bg-transparent" disabled={busy} onClick={() => fileRef.current?.click()}>⬆ Upload photo</button>
+        <button className="btn !min-h-9 !bg-transparent" disabled={busy} onClick={() => fileRef.current?.click()}><Icon name="upload" size={16} /> Upload photo</button>
         {busy && <span role="status" className="text-sm">Uploading…</span>}
       </div>
 

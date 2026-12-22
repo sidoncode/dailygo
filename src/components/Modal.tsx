@@ -58,7 +58,7 @@ export function Modal({
         aria-modal="true"
         aria-label={labelledBy ? undefined : title}
         aria-labelledby={labelledBy}
-        className={`max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-line bg-card p-4 shadow-2xl sm:max-w-xl sm:rounded-3xl sm:p-6 ${className}`}
+        className={`max-h-[92dvh] w-full overflow-y-auto rounded-t-[28px] border border-line bg-card p-4 shadow-2xl sm:max-w-xl sm:rounded-[28px] sm:p-6 ${className}`}
       >
         {children}
       </div>

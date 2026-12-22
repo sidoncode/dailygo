@@ -4,6 +4,7 @@ import { supabase } from "@/lib/supabase/client";
 import type { Note } from "@/lib/types";
 import { colorClass } from "@/lib/colors";
 import { useApp } from "../AppContext";
+import { Icon } from "../Icon";
 import { NoteEditor } from "./NoteEditor";
 import { dirtyDraftKeys, readDraft, clearDraft } from "@/hooks/useAutosave";
 import { todayKey } from "@/lib/time";
@@ -107,24 +108,27 @@ export function NotesView() {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <h1 className="mr-auto text-2xl font-extrabold">Notes</h1>
+        <h1 className="mr-auto text-3xl font-black tracking-tight">Notes</h1>
         <label className="sr-only" htmlFor="search">Search notes</label>
-        <input
-          id="search"
-          type="search"
-          className="input max-w-xs"
-          placeholder="Search notes, tags, tasks…"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-        />
-        <button className="btn btn-primary" onClick={newNote}>+ New note</button>
+        <div className="relative w-full max-w-xs">
+          <Icon name="search" size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+          <input
+            id="search"
+            type="search"
+            className="input !rounded-full !pl-10"
+            placeholder="Search notes, tags, tasks…"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+        </div>
+        <button className="btn btn-primary" onClick={newNote}><Icon name="plus" size={18} /> New note</button>
       </div>
 
       {allTags.length > 0 && (
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Filter by tag">
-          <button className={`btn !min-h-8 !px-3 text-sm ${tag === null ? "btn-primary" : ""}`} onClick={() => setTag(null)}>All</button>
+          <button className={`btn !min-h-9 !px-4 text-sm ${tag === null ? "btn-primary" : ""}`} onClick={() => setTag(null)}>All</button>
           {allTags.map((t) => (
-            <button key={t} aria-pressed={tag === t} className={`btn !min-h-8 !px-3 text-sm ${tag === t ? "btn-primary" : ""}`} onClick={() => setTag(tag === t ? null : t)}>
+            <button key={t} aria-pressed={tag === t} className={`btn !min-h-9 !px-4 text-sm ${tag === t ? "btn-primary" : ""}`} onClick={() => setTag(tag === t ? null : t)}>
               #{t}
             </button>
           ))}
@@ -141,9 +145,10 @@ export function NotesView() {
       {notes === null && !error && <p className="text-muted">Loading your notes…</p>}
 
       {notes && notes.length === 0 && (
-        <div className="rounded-3xl border border-dashed border-line p-10 text-center">
-          <p className="text-4xl" aria-hidden>🗒️</p>
-          <h2 className="mt-2 text-lg font-bold">No notes yet</h2>
+        <div className="rounded-[28px] border-2 border-dashed border-line p-10 text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/illustrations/empty-notes.svg" alt="" className="mx-auto mb-2 w-52" />
+          <h2 className="mt-2 text-lg font-extrabold">No notes yet</h2>
           <p className="mb-4 text-muted">Capture an idea, a checklist or a voice memo.</p>
           <button className="btn btn-primary" onClick={newNote}>Write your first note</button>
         </div>
@@ -174,13 +179,13 @@ export function NotesView() {
 function Section({ title, notes, onOpen, onPin }: { title: string; notes: Note[]; onOpen: (id: string) => void; onPin: (n: Note) => void }) {
   return (
     <section className="mb-6" aria-label={title || "Notes"}>
-      {title && <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">{title}</h2>}
+      {title && <h2 className="mb-2 text-xs font-extrabold uppercase tracking-wider text-muted">{title}</h2>}
       <ul className="columns-1 gap-3 sm:columns-2 lg:columns-3">
         {notes.map((n) => (
           <li key={n.id} className="mb-3 break-inside-avoid">
-            <div className={`${colorClass(n.color)} relative rounded-2xl border p-4 shadow-sm`}>
+            <div className={`${colorClass(n.color)} relative rounded-[20px] border p-5`}>
               <button className="block w-full text-left" onClick={() => onOpen(n.id)} aria-label={`Open note ${n.title || "Untitled"}`}>
-                <h3 className="pr-8 font-bold">{n.title || "Untitled"}</h3>
+                <h3 className="pr-8 text-lg font-extrabold">{n.title || "Untitled"}</h3>
                 {n.body && <p className="mt-1 line-clamp-6 whitespace-pre-wrap text-sm opacity-90">{n.body}</p>}
                 {n.checklist.length > 0 && (
                   <ul className="mt-2 space-y-0.5 text-sm">
@@ -192,15 +197,19 @@ function Section({ title, notes, onOpen, onPin }: { title: string; notes: Note[]
                     {n.checklist.length > 4 && <li className="opacity-70">+{n.checklist.length - 4} more</li>}
                   </ul>
                 )}
-                {n.tags.length > 0 && <p className="mt-2 text-xs font-semibold opacity-80">{n.tags.map((t) => `#${t}`).join(" ")}</p>}
+                {n.tags.length > 0 && (
+                  <p className="mt-3 flex flex-wrap gap-1.5">
+                    {n.tags.map((t) => <span key={t} className="rounded-full bg-black/10 px-2.5 py-0.5 text-xs font-bold">#{t}</span>)}
+                  </p>
+                )}
               </button>
               <button
                 onClick={() => onPin(n)}
                 aria-pressed={n.pinned}
                 aria-label={n.pinned ? "Unpin note" : "Pin note"}
-                className="absolute right-2 top-2 grid h-9 w-9 place-items-center rounded-full text-lg hover:bg-black/10"
+                className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full hover:bg-black/10"
               >
-                <span aria-hidden>{n.pinned ? "📌" : "📍"}</span>
+                <Icon name="pin" size={18} className={n.pinned ? "" : "opacity-40"} />
               </button>
             </div>
           </li>

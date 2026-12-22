@@ -3,6 +3,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { AppContext } from "./AppContext";
+import { Icon, type IconName } from "./Icon";
+import { Logo } from "./Logo";
 import { NotificationCenter } from "./NotificationCenter";
 import { BackgroundTasks } from "./BackgroundTasks";
 import { supabase } from "@/lib/supabase/client";
@@ -10,10 +12,10 @@ import { browserTz, safeTz } from "@/lib/time";
 import { isDemo } from "@/lib/demo";
 import { resetDemo } from "@/lib/supabase/mock";
 
-const NAV = [
-  { href: "/notes", label: "Notes", icon: "📝" },
-  { href: "/calendar", label: "Calendar", icon: "📅" },
-  { href: "/settings", label: "Settings", icon: "⚙️" },
+const NAV: { href: string; label: string; icon: IconName }[] = [
+  { href: "/notes", label: "Notes", icon: "note" },
+  { href: "/calendar", label: "Calendar", icon: "calendar" },
+  { href: "/settings", label: "Settings", icon: "settings" },
 ];
 
 export function AppShell({ userId, email, children }: { userId: string; email: string; children: React.ReactNode }) {
@@ -67,10 +69,9 @@ export function AppShell({ userId, email, children }: { userId: string; email: s
         </div>
       )}
       <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
-          <Link href="/notes" className="flex items-center gap-2 font-extrabold">
-            <span className="grid h-8 w-8 place-items-center rounded-xl bg-brand text-brand-fg" aria-hidden>✓</span>
-            Dailygo
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
+          <Link href="/notes" aria-label="Dailygo home">
+            <Logo size={32} />
           </Link>
           <nav aria-label="Main" className="ml-4 hidden gap-1 sm:flex">
             {NAV.map((n) => (
@@ -78,8 +79,9 @@ export function AppShell({ userId, email, children }: { userId: string; email: s
                 key={n.href}
                 href={n.href}
                 aria-current={path.startsWith(n.href) ? "page" : undefined}
-                className={`rounded-xl px-3 py-1.5 text-sm font-semibold ${path.startsWith(n.href) ? "bg-brand text-brand-fg" : "text-muted hover:text-fg"}`}
+                className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold ${path.startsWith(n.href) ? "bg-brand text-brand-fg" : "text-muted hover:bg-tint hover:text-fg"}`}
               >
+                <Icon name={n.icon} size={18} />
                 {n.label}
               </Link>
             ))}
@@ -98,9 +100,11 @@ export function AppShell({ userId, email, children }: { userId: string; email: s
             key={n.href}
             href={n.href}
             aria-current={path.startsWith(n.href) ? "page" : undefined}
-            className={`flex flex-col items-center gap-0.5 py-2 text-xs font-semibold ${path.startsWith(n.href) ? "text-brand" : "text-muted"}`}
+            className={`flex flex-col items-center gap-0.5 py-2 text-xs font-bold ${path.startsWith(n.href) ? "text-brand" : "text-muted"}`}
           >
-            <span aria-hidden className="text-lg">{n.icon}</span>
+            <span className={`grid h-8 w-16 place-items-center rounded-full ${path.startsWith(n.href) ? "bg-tint" : ""}`}>
+              <Icon name={n.icon} size={22} />
+            </span>
             {n.label}
           </Link>
         ))}

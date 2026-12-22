@@ -9,6 +9,7 @@ import { Modal } from "../Modal";
 import { useApp } from "../AppContext";
 import { Attachments } from "../media/Attachments";
 import { noteFields } from "./NotesView";
+import { Icon } from "../Icon";
 
 export function NoteEditor({
   note,
@@ -103,7 +104,7 @@ export function NoteEditor({
           aria-pressed={n.pinned}
           onClick={() => set({ pinned: !n.pinned })}
         >
-          {n.pinned ? "📌 Pinned" : "📍 Pin"}
+          <Icon name="pin" size={16} /> {n.pinned ? "Pinned" : "Pin"}
         </button>
         <button className="btn !min-h-9 !bg-transparent" onClick={close}>Done</button>
       </div>
@@ -156,7 +157,7 @@ export function NoteEditor({
                 }}
               />
               <button className="px-2 opacity-70 hover:opacity-100" aria-label="Remove item" onClick={() => set({ checklist: n.checklist.filter((x) => x.id !== c.id) })}>
-                ✕
+                <Icon name="close" size={14} />
               </button>
             </li>
           ))}
@@ -178,7 +179,7 @@ export function NoteEditor({
           {n.tags.map((t) => (
             <span key={t} className="inline-flex items-center gap-1 rounded-full bg-black/10 px-2.5 py-1 text-sm">
               #{t}
-              <button aria-label={`Remove tag ${t}`} onClick={() => set({ tags: n.tags.filter((x) => x !== t) })}>✕</button>
+              <button aria-label={`Remove tag ${t}`} onClick={() => set({ tags: n.tags.filter((x) => x !== t) })}><Icon name="close" size={12} /></button>
             </span>
           ))}
           <input
@@ -225,7 +226,7 @@ export function NoteEditor({
               <button className="btn !min-h-9 !bg-transparent" onClick={() => setConfirmDelete(false)}>Cancel</button>
             </span>
           ) : (
-            <button className="btn !min-h-9 !bg-transparent" onClick={() => setConfirmDelete(true)}>🗑 Delete</button>
+            <button className="btn !min-h-9 !bg-transparent" onClick={() => setConfirmDelete(true)}><Icon name="trash" size={16} /> Delete</button>
           )}
         </div>
       </div>

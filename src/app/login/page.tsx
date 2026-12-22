@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase, isConfigured } from "@/lib/supabase/client";
+import { LogoMark } from "@/components/Logo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -39,10 +40,8 @@ export default function LoginPage() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-5 py-10">
       <div className="mb-8 text-center">
-        <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-brand text-2xl text-brand-fg" aria-hidden>
-          ✓
-        </div>
-        <h1 className="text-3xl font-extrabold">Dailygo</h1>
+        <div className="mb-3 flex justify-center"><LogoMark size={64} /></div>
+        <h1 className="text-4xl font-black tracking-tight">Daily<span className="text-brand">go</span></h1>
         <p className="mt-1 text-muted">Your colorful notes and daily planner.</p>
       </div>
 
@@ -52,7 +51,7 @@ export default function LoginPage() {
         </p>
       )}
 
-      <form onSubmit={submit} className="space-y-4 rounded-3xl border border-line bg-card p-5 shadow-sm">
+      <form onSubmit={submit} className="space-y-4 rounded-[28px] border border-line bg-card p-6">
         <div>
           <label className="label" htmlFor="email">Email</label>
           <input id="email" className="input" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />

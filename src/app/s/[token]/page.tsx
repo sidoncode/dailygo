@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
+import { LogoMark } from "@/components/Logo";
 import { formatDayLabel, formatTime, formatDateTime } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
@@ -33,8 +34,9 @@ export default async function SharedPage({ params }: { params: Promise<{ token: 
   if (!data) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-5 text-center">
-        <p className="text-5xl" aria-hidden>🔒</p>
-        <h1 className="mt-3 text-2xl font-extrabold">This link isn&apos;t available</h1>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/illustrations/link-unavailable.svg" alt="" className="w-56" />
+        <h1 className="mt-3 text-2xl font-black">This link isn&apos;t available</h1>
         <p className="mt-1 text-muted">It may have expired or been revoked by its owner.</p>
       </main>
     );
@@ -42,14 +44,14 @@ export default async function SharedPage({ params }: { params: Promise<{ token: 
 
   return (
     <main className="mx-auto max-w-xl px-4 py-10">
-      <p className="mb-1 text-sm font-bold text-brand">Dailygo · shared with you (read-only)</p>
-      <h1 className="mb-5 text-2xl font-extrabold">{data.scope === "day" && data.day ? formatDayLabel(data.day) : data.items[0]?.title || "Shared item"}</h1>
+      <p className="mb-2 flex items-center gap-2 text-sm font-extrabold text-brand"><LogoMark size={26} /> Dailygo · shared with you (read-only)</p>
+      <h1 className="mb-5 text-3xl font-black tracking-tight">{data.scope === "day" && data.day ? formatDayLabel(data.day) : data.items[0]?.title || "Shared item"}</h1>
       {data.items.length === 0 ? (
         <p className="text-muted">Nothing scheduled.</p>
       ) : (
         <ul className="space-y-3">
           {data.items.map((it, i) => (
-            <li key={i} className="rounded-2xl border border-line bg-card p-4">
+            <li key={i} className="rounded-[20px] border border-line bg-card p-5">
               <p className="text-xs font-bold uppercase text-muted">{it.kind}</p>
               <h2 className="text-lg font-bold">{it.title || "Untitled"}</h2>
               <p className="text-sm text-muted">

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import type { CalendarItem, Note } from "@/lib/types";
 import { useApp } from "../AppContext";
+import { Icon } from "../Icon";
 import {
   addDays, dowOf, formatDayLabel, formatTime, parseDayKey, partsOf, startOfDayUtc, todayKey, zonedToUtc, pad,
 } from "@/lib/time";
@@ -158,21 +159,21 @@ export function CalendarView() {
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h1 className="mr-auto text-xl font-extrabold sm:text-2xl" aria-live="polite">{title}</h1>
-        <div role="group" aria-label="Calendar view" className="flex overflow-hidden rounded-xl border border-line">
+        <h1 className="mr-auto text-2xl font-black tracking-tight sm:text-3xl" aria-live="polite">{title}</h1>
+        <div role="group" aria-label="Calendar view" className="flex overflow-hidden rounded-full border border-line bg-card p-1">
           {(["month", "week", "day"] as View[]).map((v) => (
-            <button key={v} aria-pressed={view === v} onClick={() => setView(v)} className={`px-3 py-1.5 text-sm font-semibold capitalize ${view === v ? "bg-brand text-brand-fg" : "bg-card"}`}>
+            <button key={v} aria-pressed={view === v} onClick={() => setView(v)} className={`rounded-full px-4 py-1.5 text-sm font-bold capitalize ${view === v ? "bg-brand text-brand-fg" : ""}`}>
               {v}
             </button>
           ))}
         </div>
         <div className="flex gap-1">
-          <button className="btn !px-3" aria-label="Previous" onClick={() => move(-1)}>‹</button>
+          <button className="btn !px-0 !w-11" aria-label="Previous" onClick={() => move(-1)}><Icon name="left" size={18} /></button>
           <button className="btn" onClick={() => setCursor(today)}>Today</button>
-          <button className="btn !px-3" aria-label="Next" onClick={() => move(1)}>›</button>
+          <button className="btn !px-0 !w-11" aria-label="Next" onClick={() => move(1)}><Icon name="right" size={18} /></button>
         </div>
-        <button className="btn btn-primary" onClick={() => addAt(view === "month" ? today : cursor)}>+ Add</button>
-        {view === "day" && <button className="btn" onClick={() => setShareDay(cursor)}>🔗 Share day</button>}
+        <button className="btn btn-primary" onClick={() => addAt(view === "month" ? today : cursor)}><Icon name="plus" size={18} /> Add</button>
+        {view === "day" && <button className="btn" onClick={() => setShareDay(cursor)}><Icon name="link" size={18} /> Share day</button>}
       </div>
 
       {error && (
@@ -190,7 +191,12 @@ export function CalendarView() {
       )}
 
       {!loading && !error && items.length === 0 && notes.length === 0 && (
-        <p className="mt-4 text-center text-sm text-muted">Nothing here yet. Click a date or press “+ Add” to plan something.</p>
+        <div className="mt-6 text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/illustrations/empty-calendar.svg" alt="" className="mx-auto mb-2 w-48" />
+          <p className="font-extrabold">Nothing planned yet</p>
+          <p className="text-sm text-muted">Click a date or press Add to plan something.</p>
+        </div>
       )}
 
       {dialog && (
@@ -225,7 +231,7 @@ function chipClass(o: Occ) {
   return o.kind === "note" ? colorClass(o.note!.color) : colorClass(KIND_COLOR[o.item!.kind]);
 }
 function chipLabel(o: Occ, tz: string) {
-  if (o.kind === "note") return `📝 ${o.note!.title || "Untitled"}`;
+  if (o.kind === "note") return o.note!.title || "Untitled";
   const it = o.item!;
   const t = it.all_day ? "" : formatTime(o.start, tz) + " ";
   return `${it.kind === "task" ? (it.done ? "☑ " : "☐ ") : ""}${t}${it.title || "Untitled"}`;
@@ -243,9 +249,10 @@ function Chip({ o, tz, onOpen }: { o: Occ; tz: string; onOpen: (o: Occ) => void 
         e.stopPropagation();
         onOpen(o);
       }}
-      className={`${chipClass(o)} block w-full cursor-grab truncate rounded-md border px-1.5 py-0.5 text-left text-xs font-semibold ${o.item?.done ? "line-through opacity-60" : ""}`}
+      className={`${chipClass(o)} block w-full cursor-grab truncate rounded-lg border px-2 py-0.5 text-left text-xs font-bold ${o.item?.done ? "line-through opacity-60" : ""}`}
       title={chipLabel(o, tz)}
     >
+      {o.kind === "note" && <Icon name="note" size={12} className="mr-1 inline align-[-1px]" />}
       {chipLabel(o, tz)}
     </button>
   );
@@ -254,7 +261,7 @@ function Chip({ o, tz, onOpen }: { o: Occ; tz: string; onOpen: (o: Occ) => void 
 function MonthGrid({ days, cursor, today, byDay, tz, onAdd, onOpen, onDrop, onDay }: GridProps & { cursor: string }) {
   const month = parseDayKey(cursor).m;
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-card">
+    <div className="overflow-hidden rounded-[20px] border border-line bg-card">
       <div className="grid grid-cols-7 border-b border-line text-center text-xs font-bold text-muted">
         {WEEKDAYS.map((d) => <div key={d} className="py-2">{d}</div>)}
       </div>
@@ -298,7 +305,7 @@ function TimeGrid({ days, today, byDay, tz, onAdd, onOpen, onDrop, onDay }: Grid
   const hours = Array.from({ length: 24 }, (_, i) => i);
   const cols = days.length;
   return (
-    <div className="overflow-x-auto rounded-2xl border border-line bg-card">
+    <div className="overflow-x-auto rounded-[20px] border border-line bg-card">
       <div style={{ minWidth: cols === 1 ? 0 : 720 }}>
         <div className="grid border-b border-line" style={{ gridTemplateColumns: `3.5rem repeat(${cols}, 1fr)` }}>
           <div />

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import type { AppNotification } from "@/lib/types";
 import { Modal } from "./Modal";
+import { Icon } from "./Icon";
 import { useApp } from "./AppContext";
 import { formatDateTime } from "@/lib/time";
 
@@ -108,13 +109,13 @@ export function NotificationCenter() {
   return (
     <div className="relative" ref={panel}>
       <button
-        className="relative grid h-10 w-10 place-items-center rounded-full border border-line bg-card"
+        className="relative grid h-11 w-11 place-items-center rounded-full border border-line bg-card"
         aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`}
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
       >
-        <span aria-hidden>🔔</span>
+        <Icon name="bell" size={20} />
         {unread > 0 && (
           <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-xs font-bold text-white" aria-hidden>
             {unread > 9 ? "9+" : unread}
@@ -123,7 +124,7 @@ export function NotificationCenter() {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-40 mt-2 max-h-[70dvh] w-[min(22rem,92vw)] overflow-y-auto rounded-2xl border border-line bg-card p-3 shadow-xl">
+        <div className="absolute right-0 z-40 mt-2 max-h-[70dvh] w-[min(22rem,92vw)] overflow-y-auto rounded-[20px] border border-line bg-card p-3 shadow-xl">
           <div className="mb-2 flex items-center justify-between">
             <h2 className="font-bold">Notifications</h2>
             {unread > 0 && (
@@ -134,7 +135,12 @@ export function NotificationCenter() {
           </div>
           {error && <p role="alert" className="mb-2 text-sm text-danger">{error}</p>}
           {list.length === 0 ? (
-            <p className="py-6 text-center text-sm text-muted">You&apos;re all caught up. Set a reminder on a task or plan in the calendar.</p>
+            <div className="py-4 text-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/illustrations/all-caught-up.svg" alt="" className="mx-auto mb-2 w-40" />
+              <p className="font-bold">All caught up</p>
+              <p className="text-sm text-muted">Set a reminder on a task or plan in the calendar.</p>
+            </div>
           ) : (
             <ul className="space-y-2">
               {list.map((n) => (
@@ -153,8 +159,8 @@ export function NotificationCenter() {
         {toasts.map((n) => (
           <div key={n.id} role="alert" className="rounded-2xl border border-brand bg-card p-3 shadow-xl">
             <div className="flex items-start justify-between gap-2">
-              <p className="font-bold">⏰ {n.title}</p>
-              <button aria-label="Dismiss" onClick={() => markRead([n.id])}>✕</button>
+              <p className="flex items-center gap-1.5 font-bold"><Icon name="clock" size={16} className="text-brand" /> {n.title}</p>
+              <button aria-label="Dismiss" onClick={() => markRead([n.id])}><Icon name="close" size={16} /></button>
             </div>
             <p className="text-sm text-muted">Reminder is due</p>
             {actions(n)}

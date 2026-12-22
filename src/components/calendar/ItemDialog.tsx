@@ -5,6 +5,7 @@ import type { CalendarItem, ItemKind, Reminder, Repeat } from "@/lib/types";
 import { Modal } from "../Modal";
 import { useApp } from "../AppContext";
 import { ShareDialog } from "./ShareDialog";
+import { Icon } from "../Icon";
 import { addDays, dayKey, fromLocalInput, nextOccurrence, parseRrule, startOfDayUtc, toLocalInput, toRrule, type RepeatKind } from "@/lib/time";
 
 export type DialogState =
@@ -250,7 +251,7 @@ export function ItemDialog({ state, onClose, onSaved }: { state: DialogState; on
                 <button type="button" className="btn !min-h-9" onClick={() => setConfirmDelete(false)}>No</button>
               </span>
             )}
-            {editing && !isPrivate && !editing.is_private && <button type="button" className="btn" onClick={() => setShare(true)}>🔗 Share</button>}
+            {editing && !isPrivate && !editing.is_private && <button type="button" className="btn" onClick={() => setShare(true)}><Icon name="link" size={16} /> Share</button>}
             <span className="ml-auto flex gap-2">
               <button type="button" className="btn" onClick={onClose}>Cancel</button>
               <button className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : "Save"}</button>
