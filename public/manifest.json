@@ -1,0 +1,9 @@
+{
+  "name": "Dailygo",
+  "short_name": "Dailygo",
+  "start_url": "/notes",
+  "display": "standalone",
+  "background_color": "#faf7ff",
+  "theme_color": "#6d4aff",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #faf7ff;
+  --fg: #1f1b2e;
+  --muted: #6b6580;
+  --card: #ffffff;
+  --border: #e6e0f3;
+  --brand: #6d4aff;
+  --brand-fg: #ffffff;
+  --danger: #c62847;
+  --ok: #138a55;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14111c;
+    --fg: #f1eefb;
+    --muted: #a59fbb;
+    --card: #1e1a2b;
+    --border: #322c47;
+    --brand: #9d86ff;
+    --brand-fg: #14111c;
+    --danger: #ff7a93;
+    --ok: #4cd694;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-line: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Note colors: every pair keeps text contrast >= 7:1 in light and dark mode. */
+.nc {
+  background: var(--nbg);
+  color: var(--nfg);
+  border-color: var(--nbd);
+}
+.nc-sun   { --nbg:#fff3b0; --nfg:#3b3000; --nbd:#f0d95c; }
+.nc-peach { --nbg:#ffd9bf; --nfg:#4a1f00; --nbd:#f5b98f; }
+.nc-rose  { --nbg:#ffd1dc; --nfg:#4d0a22; --nbd:#f5a3b8; }
+.nc-lilac { --nbg:#e4d4ff; --nfg:#2c1060; --nbd:#c5aaf5; }
+.nc-sky   { --nbg:#cfe8ff; --nfg:#06304f; --nbd:#9ccbf5; }
+.nc-mint  { --nbg:#cdf5df; --nfg:#06361e; --nbd:#97e0b9; }
+.nc-lime  { --nbg:#e3f5b5; --nfg:#243300; --nbd:#c3e07a; }
+.nc-sand  { --nbg:#efe4d3; --nfg:#3a2a12; --nbd:#d9c6a8; }
+.nc-slate { --nbg:#dde3ec; --nfg:#18212f; --nbd:#b8c3d4; }
+.nc-coral { --nbg:#ffc9c0; --nfg:#531107; --nbd:#f5968a; }
+@media (prefers-color-scheme: dark) {
+  .nc-sun   { --nbg:#4a3f08; --nfg:#fff6c9; --nbd:#7a6a14; }
+  .nc-peach { --nbg:#52301a; --nfg:#ffe6d4; --nbd:#80502c; }
+  .nc-rose  { --nbg:#561d33; --nfg:#ffe0e8; --nbd:#873552; }
+  .nc-lilac { --nbg:#392460; --nfg:#efe6ff; --nbd:#5b3f94; }
+  .nc-sky   { --nbg:#173a57; --nfg:#e0f1ff; --nbd:#2d618d; }
+  .nc-mint  { --nbg:#14483a; --nfg:#d9fbe9; --nbd:#27755c; }
+  .nc-lime  { --nbg:#3a4a12; --nfg:#f0fbcb; --nbd:#5d7a1f; }
+  .nc-sand  { --nbg:#463a29; --nfg:#f6ecdc; --nbd:#6d5c43; }
+  .nc-slate { --nbg:#2c3544; --nfg:#e6ecf5; --nbd:#4a586d; }
+  .nc-coral { --nbg:#5a241c; --nfg:#ffe1dc; --nbd:#8c4136; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 2.5rem; padding: .4rem .9rem; border-radius: .75rem; font-weight: 600;
+  border: 1px solid var(--border); background: var(--card); cursor: pointer;
+}
+.btn:hover { border-color: var(--brand); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--brand); color: var(--brand-fg); border-color: var(--brand); }
+.btn-danger { color: var(--danger); }
+.input {
+  width: 100%; min-height: 2.5rem; padding: .45rem .7rem; border-radius: .75rem;
+  border: 1px solid var(--border); background: var(--card); color: var(--fg);
+}
+.label { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: .25rem; }
