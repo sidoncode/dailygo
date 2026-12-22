@@ -6,6 +6,8 @@ import type { Share } from "@/lib/types";
 import { useApp } from "./AppContext";
 import { currentPushSubscription, disablePush, enablePush, pushSupported } from "@/lib/push-client";
 import { formatDateTime } from "@/lib/time";
+import { isDemo } from "@/lib/demo";
+import { resetDemo } from "@/lib/supabase/mock";
 
 export function SettingsView() {
   const { email, userId, tz, setTz } = useApp();
@@ -62,8 +64,17 @@ export function SettingsView() {
 
       <section className="rounded-2xl border border-line bg-card p-4">
         <h2 className="mb-2 font-bold">Account</h2>
-        <p className="mb-3 text-sm text-muted">Signed in as {email}</p>
-        <button className="btn" onClick={signOut}>Sign out</button>
+        {isDemo ? (
+          <>
+            <p className="mb-3 text-sm text-muted">Demo mode: no account needed. Data stays in this browser.</p>
+            <button className="btn btn-danger" onClick={() => { resetDemo(); window.location.href = "/notes"; }}>Reset demo data</button>
+          </>
+        ) : (
+          <>
+            <p className="mb-3 text-sm text-muted">Signed in as {email}</p>
+            <button className="btn" onClick={signOut}>Sign out</button>
+          </>
+        )}
       </section>
 
       <section className="rounded-2xl border border-line bg-card p-4">

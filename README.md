@@ -17,6 +17,10 @@ Almost everything runs in Supabase, protected by row-level security:
 | Reminders | Postgres function + `pg_cron` every minute |
 | Web push | One Vercel route: `/api/push/notify` (called by a Supabase Database Webhook) |
 
+## Demo mode (no backend, no login)
+
+Set `NEXT_PUBLIC_DEMO_MODE=true` and the app skips login and stores everything in the browser's localStorage, with sample data. Share links are disabled in demo mode. Use it for a quick look or a UI demo; remove the flag and add Supabase keys for the real app.
+
 ## 1. Supabase setup
 
 1. Create a project at supabase.com.

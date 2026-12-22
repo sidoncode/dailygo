@@ -7,6 +7,8 @@ import { NotificationCenter } from "./NotificationCenter";
 import { BackgroundTasks } from "./BackgroundTasks";
 import { supabase } from "@/lib/supabase/client";
 import { browserTz, safeTz } from "@/lib/time";
+import { isDemo } from "@/lib/demo";
+import { resetDemo } from "@/lib/supabase/mock";
 
 const NAV = [
   { href: "/notes", label: "Notes", icon: "📝" },
@@ -50,6 +52,20 @@ export function AppShell({ userId, email, children }: { userId: string; email: s
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-card focus:p-2">
         Skip to content
       </a>
+      {isDemo && (
+        <div className="bg-brand px-4 py-1.5 text-center text-xs font-semibold text-brand-fg">
+          Demo mode: your data is saved in this browser only.{" "}
+          <button
+            className="underline"
+            onClick={() => {
+              resetDemo();
+              window.location.href = "/notes";
+            }}
+          >
+            Reset demo data
+          </button>
+        </div>
+      )}
       <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
           <Link href="/notes" className="flex items-center gap-2 font-extrabold">
